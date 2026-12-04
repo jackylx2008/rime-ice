@@ -1,0 +1,18 @@
+# 恢复个人短语排序、Emoji 默认关闭和独立符号候选。
+patch:
+  switches/@0/reset: 0
+  switches/@1/reset: 0
+  switches/@2/reset: 0
+  switches/@3/reset: 0
+  switches/@4/reset: 0
+  switches/+:
+  - name: extended_symbols
+    reset: 1
+  engine/filters/@before 7: simplifier@personal_symbols
+  personal_symbols:
+    opencc_config: others.private.json
+    option_name: extended_symbols
+    tips: all
+    inherit_comment: false
+  emoji/opencc_config: emoji.private.json
+  pin_cand_filter: []
